@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SenAn · Thiền cùng Thầy Sen An</title>
+<meta name="description" content="SenAn là ngôi chùa nhỏ trong điện thoại: gõ mõ 108 tiếng, trồng vườn sen, rút thẻ lộc, tâm sự cùng Thầy Sen An. Game thiền Việt, ra mắt trước Tết Đinh Mùi 2027.">
+<meta property="og:title" content="SenAn · Ngôi chùa nhỏ trong điện thoại">
+<meta property="og:description" content="Gõ mõ, vườn sen, thẻ lộc, tâm sự cùng Thầy Sen An. Ra mắt trước Tết Đinh Mùi 2027.">
+<meta property="og:image" content="https://caotruongson.github.io/senan/assets/og.jpg">
+<meta property="og:url" content="https://caotruongson.github.io/senan/">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#a3361f;--red2:#7a1410;--gold:#f5c542;--cream:#fff3d6;--ink:#2a160e;--muted:#6b5446;--bg:#faf4ea;--card:#fffaf2;--line:#ead9c2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+/* hero */
+.hero{position:relative;min-height:92vh;display:flex;align-items:center;color:var(--cream);overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:-5%;z-index:-2;background:url("assets/play-feature.webp") center/cover;animation:pan 30s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(30,10,4,.86) 0%,rgba(30,10,4,.55) 50%,rgba(30,10,4,.15) 100%),linear-gradient(0deg,rgba(30,10,4,.6),transparent 40%)}
+@keyframes pan{from{transform:scale(1) translateX(0)}to{transform:scale(1.08) translateX(-2%)}}
+.hero h1{font-family:"Playfair Display",serif;font-size:clamp(3.2rem,9vw,6rem);line-height:1;margin:0 0 10px;letter-spacing:.01em}
+.hero .tag{font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(1.3rem,3.4vw,2rem);color:var(--gold);margin:0 0 18px}
+.hero p.lead{max-width:540px;font-size:1.05rem;opacity:.95;margin:0 0 24px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;border-radius:999px;padding:13px 22px;transition:transform .08s,box-shadow .08s}
+.btn.pri{background:linear-gradient(180deg,#e8503a,var(--red));color:#fff;box-shadow:0 5px 0 var(--red2)}
+.btn.sec{background:rgba(255,243,214,.14);color:var(--cream);border:2px solid rgba(255,243,214,.5)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--red2)}
+.count{display:flex;gap:10px;margin:26px 0 0;flex-wrap:wrap}
+.count div{background:rgba(255,243,214,.12);border:1px solid rgba(255,243,214,.3);border-radius:14px;padding:8px 14px;text-align:center;min-width:72px}
+.count b{display:block;font-size:1.6rem;color:var(--gold);line-height:1.1}
+.count small{font-size:.75rem;opacity:.85}
+.petal{position:absolute;top:-20px;width:14px;height:9px;border-radius:50% 50% 50% 0;background:#f7b6c8;opacity:.85;z-index:0;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(-120px,110vh) rotate(540deg)}}
+/* sections */
+section{padding:72px 0}
+h2{font-family:"Playfair Display",serif;font-size:clamp(1.8rem,4.6vw,2.6rem);margin:0 0 8px;color:var(--red)}
+.sub{color:var(--muted);margin:0 0 34px;max-width:640px}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+.f{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 6px 0 var(--line);transition:transform .25s}
+.f:hover{transform:translateY(-6px)}
+.f img{display:block;width:100%;aspect-ratio:9/12;object-fit:cover;object-position:top}
+.f div{padding:14px 16px 18px}
+.f h3{margin:0 0 4px;font-size:1.1rem}
+.f p{margin:0;color:var(--muted);font-size:.93rem}
+.video{display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:34px;align-items:center}
+.video video{width:100%;border-radius:26px;box-shadow:0 18px 40px rgba(60,20,8,.25);background:#111}
+.dark{background:linear-gradient(180deg,#2a120a,#160805);color:var(--cream)}
+.dark h2{color:var(--gold)}.dark .sub{color:#e7d3b8}
+.prom{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.prom div{border:1px solid rgba(245,197,66,.35);border-radius:18px;padding:16px;background:rgba(255,243,214,.05)}
+.prom b{color:var(--gold)}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:800}
+.faq p{margin:8px 0 0;color:var(--muted)}
+.cta{text-align:center;background:url("assets/garden-pond.webp") center/cover;position:relative;isolation:isolate;color:var(--cream)}
+.cta::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(30,10,4,.62)}
+.cta h2{color:var(--cream)}
+footer{padding:28px 0 40px;color:var(--muted);font-size:.88rem;text-align:center}
+footer a{margin:0 8px}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.on{opacity:1;transform:none}
+@media (max-width:720px){ .video{grid-template-columns:1fr} .video video{max-width:320px;margin:0 auto} .hero{min-height:88vh} }
+@media (prefers-reduced-motion:reduce){ .hero::before,.petal{animation:none} .reveal{opacity:1;transform:none;transition:none} }
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>SenAn</h1>
+    <p class="tag">Ngôi chùa nhỏ trong điện thoại</p>
+    <p class="lead">Gõ mõ 108 tiếng cho lòng lắng xuống, trồng vườn sen mỗi ngày, rút thẻ lộc đầu ngày và tâm sự cùng Thầy Sen An khi lòng nặng. Game thiền Việt đang được làm từng chút một.</p>
+    <div class="btns">
+      <a class="btn pri" id="fbBtn" href="#" target="_blank" rel="noopener">Theo dõi Fanpage</a>
+      <a class="btn sec" id="ttBtn" href="#" target="_blank" rel="noopener">Xem trên TikTok</a>
+    </div>
+    <div class="count" aria-label="Đếm ngược tới Tết Đinh Mùi">
+      <div><b id="cD">--</b><small>ngày</small></div><div><b id="cH">--</b><small>giờ</small></div><div><b id="cM">--</b><small>phút</small></div>
+      <div style="background:none;border:0;text-align:left;align-self:center"><small>tới Tết Đinh Mùi 2027.<br>SenAn ra mắt trước Tết.</small></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2 class="reveal">Trong SenAn có gì?</h2>
+    <p class="sub reveal">Ảnh chụp thật trong game đang phát triển.</p>
+    <div class="feat">
+      <div class="f reveal"><img src="assets/shot-mo.jpg" alt="Gõ mõ với hào quang"><div><h3>Gõ mõ 108 tiếng</h3><p>Mỗi tiếng mõ lần một hạt. Gõ càng đều tay, hào quang càng rực.</p></div></div>
+      <div class="f reveal"><img src="assets/shot-garden.jpg" alt="Vườn sen"><div><h3>Vườn sen của con</h3><p>Gieo hạt, mỗi ngày tưới một lần, ba ngày sen nở. Sưu tầm đủ 12 loại sen, có cả sen huyền thoại.</p></div></div>
+      <div class="f reveal"><img src="assets/shot-loc.jpg" alt="Thẻ lộc"><div><h3>Thẻ lộc đầu ngày</h3><p>Lật một thẻ mỗi sáng: một câu kinh và một món quà nhỏ.</p></div></div>
+      <div class="f reveal"><img src="assets/shot-ask.jpg" alt="Hỏi Thầy Sen An"><div><h3>Tâm sự cùng Thầy Sen An</h3><p>Kể nỗi lòng, nhận lời Phật dạy và một việc nhỏ làm được ngay hôm nay.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap video">
+    <video src="assets/mo.mp4" poster="assets/shot-mo.jpg" controls playsinline muted loop preload="metadata"></video>
+    <div class="reveal">
+      <h2>Một phút an lành mỗi ngày</h2>
+      <p class="sub" style="margin-bottom:14px">Không cần biết thiền, không cần nhiều thời gian. Mở SenAn, thắp một nén hương, thở ba hơi, gõ vài tiếng mõ. Ngày mai quay lại tưới sen.</p>
+      <p class="sub">Thầy Sen An: <b>Sen</b> là hoa sen thanh tịnh giữa bùn, <b>An</b> là bình an trong từng hơi thở.</p>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <h2 class="reveal">Nguyên tắc của SenAn</h2>
+    <p class="sub reveal">Một trò chơi để sống chậm, không phải nơi buôn bán niềm tin.</p>
+    <div class="prom">
+      <div class="reveal"><b>Không bán công đức</b><br>Điểm tinh tấn chỉ có được nhờ tu tập, không mua bằng tiền.</div>
+      <div class="reveal"><b>Không giải hạn, cầu siêu thu tiền</b><br>Nhân quả nằm ở việc làm của chính mình.</div>
+      <div class="reveal"><b>Tu tập miễn phí</b><br>Gõ mõ, thiền, tụng kinh, vườn sen, phân thân Thầy Sen An đều miễn phí.</div>
+      <div class="reveal"><b>Trung thực</b><br>Thầy Sen An là trí tuệ nhân tạo tổng hợp lời Phật dạy để tham khảo, không thay chư Tăng, bác sĩ hay chuyên gia.</div>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <h2 class="reveal">Câu hỏi thường gặp</h2>
+    <details><summary>Khi nào SenAn ra mắt?</summary><p>SenAn dự kiến ra mắt trên Google Play trước Tết Đinh Mùi 2027, bản iOS ra sau. Theo dõi Fanpage để nhận tin sớm nhất và đăng ký trước khi mở.</p></details>
+    <details><summary>SenAn có miễn phí không?</summary><p>Có. Mọi tính năng tu tập đều miễn phí. Gói SenAn Plus và đồ trang trí (mõ, hào quang) là tùy chọn để ủng hộ đội làm game.</p></details>
+    <details><summary>Thầy Sen An có phải nhà sư thật không?</summary><p>Không. Thầy Sen An là trí tuệ nhân tạo tổng hợp lời Phật dạy để tham khảo. Khi gặp chuyện nguy hiểm, hãy gọi 115 hoặc người thân.</p></details>
+    <details><summary>Mục Giải trí (tử vi, Tarot) có phải bói toán không?</summary><p>Đây là trò chơi văn hóa để giải trí và tự soi chiếu, dành cho người từ 18 tuổi, không phải lời tiên tri.</p></details>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Cùng chờ sen nở</h2>
+    <p class="sub" style="margin:0 auto 24px;color:var(--cream)">Theo dõi SenAn để xem game lớn lên mỗi ngày và nhận quà khi mở đăng ký trước.</p>
+    <div class="btns" style="justify-content:center"><a class="btn pri" id="fbBtn2" href="#" target="_blank" rel="noopener">Theo dõi Fanpage</a><a class="btn sec" id="ttBtn2" href="#" target="_blank" rel="noopener">TikTok</a></div>
+  </div>
+</section>
+
+<footer>
+  <div>© 2026 SenAn · Game thiền Việt đang phát triển</div>
+  <div style="margin-top:6px"><a href="privacy.html">Chính sách quyền riêng tư</a>·<a href="#top">Về đầu trang</a></div>
+</footer>
+
+<script>
+/* fill these two links once the pages exist */
+const FANPAGE_URL = 'https://www.facebook.com/profile.php?id=61596685575339';
+const TIKTOK_URL = 'https://www.tiktok.com/@senan.game5';
+[['fbBtn','fbBtn2',FANPAGE_URL],['ttBtn','ttBtn2',TIKTOK_URL]].forEach(([a,b,u])=>[a,b].forEach(id=>{ const el=document.getElementById(id); if(u) el.href=u; else el.style.display='none'; }));
+/* countdown to Tết Đinh Mùi: 6/2/2027 00:00 Vietnam time */
+const TET=Date.UTC(2027,1,5,17,0,0);
+function tick(){ let s=Math.max(0,(TET-Date.now())/1000); const d=Math.floor(s/86400); s-=d*86400; const h=Math.floor(s/3600); s-=h*3600;
+  document.getElementById('cD').textContent=d; document.getElementById('cH').textContent=h; document.getElementById('cM').textContent=Math.floor(s/60); }
+tick(); setInterval(tick,30000);
+/* falling petals in the hero */
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){ const hero=document.querySelector('.hero');
+  for(let i=0;i<14;i++){ const p=document.createElement('i'); p.className='petal'; p.style.left=(Math.random()*110)+'%'; p.style.animationDuration=(9+Math.random()*9)+'s'; p.style.animationDelay=(-Math.random()*18)+'s'; p.style.transform='scale('+(.6+Math.random()*.8)+')'; hero.appendChild(p); } }
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } }),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
