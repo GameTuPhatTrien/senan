@@ -68,6 +68,28 @@ footer a{margin:0 8px}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .reveal.on{opacity:1;transform:none}
 @media (max-width:720px){ .video{grid-template-columns:1fr} .video video{max-width:320px;margin:0 auto} .hero{min-height:88vh} }
+/* phones: nothing wider than the screen, features as a swipe row, tighter spacing */
+html,body{overflow-x:hidden}
+.swipe-hint{display:none}
+@media (max-width:720px){
+  section{padding:48px 0}
+  .hero{min-height:auto;padding:72px 0 44px}
+  .hero h1{font-size:3.1rem}
+  .hero p.lead{font-size:.98rem;margin-bottom:20px}
+  .btns .btn{flex:1 1 140px;justify-content:center;padding:12px 14px;white-space:nowrap;font-size:.95rem}
+  .count{gap:8px}.count div{min-width:64px;padding:6px 10px}.count b{font-size:1.35rem}
+  .feat{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:0 -18px;padding:4px 18px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .feat::-webkit-scrollbar{display:none}
+  .f{flex:0 0 78%;scroll-snap-align:center}
+  .f img{aspect-ratio:4/5}
+  .f:hover{transform:none}
+  .swipe-hint{display:block;margin:-22px 0 14px;font-size:.85rem;color:var(--muted)}
+  .video{gap:20px}.video video{max-width:250px}
+  .prom{grid-template-columns:1fr}
+  .sub{margin-bottom:24px}
+  ol.sub{padding-left:1.25em}
+  footer a{display:inline-block;margin:4px 8px}
+}
 @media (prefers-reduced-motion:reduce){ .hero::before,.petal{animation:none} .reveal{opacity:1;transform:none;transition:none} }
 </style>
 </head>
@@ -93,6 +115,7 @@ footer a{margin:0 8px}
   <div class="wrap">
     <h2 class="reveal">Trong SenAn có gì?</h2>
     <p class="sub reveal">Ảnh chụp thật trong game đang phát triển.</p>
+    <p class="swipe-hint">Vuốt ngang để xem thêm ›</p>
     <div class="feat">
       <div class="f reveal"><img src="assets/shot-mo.jpg" alt="Gõ mõ với hào quang"><div><h3>Gõ mõ 108 tiếng</h3><p>Mỗi tiếng mõ lần một hạt. Gõ càng đều tay, hào quang càng rực.</p></div></div>
       <div class="f reveal"><img src="assets/shot-garden.jpg" alt="Vườn sen"><div><h3>Vườn sen của con</h3><p>Gieo hạt, mỗi ngày tưới một lần, ba ngày sen nở. Sưu tầm đủ 12 loại sen, có cả sen huyền thoại.</p></div></div>
