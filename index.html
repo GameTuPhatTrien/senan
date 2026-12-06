@@ -201,6 +201,14 @@ details p{color:var(--muted);margin:10px 0 0}
 footer{padding:40px 0 60px;text-align:center;color:var(--muted);font-size:.86rem}
 footer a{margin:0 8px;color:var(--gold2)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+.evo-g{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:26px}
+.evo-c{position:relative;display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start;padding:18px;border-radius:20px;background:linear-gradient(160deg,rgba(var(--rgb),.22),rgba(12,8,4,.85) 60%);border:1px solid rgba(var(--rgb),.55);box-shadow:0 0 40px rgba(var(--rgb),.18)}
+.evo-c .pic{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:2/3;background:center 30%/130% no-repeat}
+.evo-c .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.evo-c h3{margin:0;font-size:1.25rem;color:#fff}.evo-c .z{display:inline-block;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:rgb(var(--rgb));margin-bottom:6px}
+.evo-c ul{margin:10px 0 0;padding-left:18px;font-size:.9rem;line-height:1.5;color:var(--cream)}.evo-c ul b{color:#fff}
+.evo-v{margin-top:26px}.evo-v video{width:100%;aspect-ratio:16/9;object-fit:cover}
+@media (max-width:860px){.evo-g{grid-template-columns:1fr}.evo-c{grid-template-columns:1fr}.evo-c .pic{max-width:200px;width:60%;margin:0 auto}}
 </style>
 </head>
 <body id="top">
@@ -209,7 +217,7 @@ footer a{margin:0 8px;color:var(--gold2)}
   <div class="wrap">
     <a class="brand" href="#top"><img src="assets/logo-lotus.webp" alt=""><span class="gold">SenAn</span></a>
     <div class="links" id="links">
-      <a href="#video">Video</a><a href="#mon-phai">Môn phái</a><a href="#tuyet-ky">Tuyệt kỹ</a><a href="#tam-ma">Tâm ma</a><a href="#ho-sen">Hồ sen 3D</a><a href="#chanh-dien">Chánh điện</a>
+      <a href="#video">Video</a><a href="#mon-phai">Môn phái</a><a href="#tuyet-ky">Tuyệt kỹ</a><a href="#tien-hoa">Tiến hóa</a><a href="#tam-ma">Tâm ma</a><a href="#ho-sen">Hồ sen 3D</a><a href="#chanh-dien">Chánh điện</a>
     </div>
     <div class="navr">
       <a class="ico" href="https://soncao0102.itch.io/senan" target="_blank" rel="noopener" title="Chơi ngay trên trình duyệt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span class="t">Chơi web</span></a>
@@ -260,6 +268,29 @@ footer a{margin:0 8px;color:var(--gold2)}
   <div class="wrap">
     <div class="sec-h reveal"><span class="kicker">Tuyệt kỹ & dư chấn</span><h2 class="gold">Chiêu cuối chưa phải là hết</h2><p>Sau mỗi tuyệt kỹ, chiến trường còn để lại dư chấn: trăng vỡ rơi xuống, mõ khổng lồ giáng xuống, hồ sen hồi phục, dung nham thiêu đốt. Rê chuột hoặc chạm vào ảnh để xem khoảnh khắc tung chiêu.</p></div>
     <div class="am" id="am"></div>
+  </div>
+</section>
+
+<section class="sec" id="tien-hoa" style="background:radial-gradient(ellipse at 50% 0%,rgba(140,90,255,.14),transparent 60%)">
+  <div class="wrap">
+    <div class="sec-h reveal"><span class="kicker">Mới · Đá tiến hóa</span><h2 class="gold">Tiến hóa thành con giáp</h2><p>Đá tiến hóa biến môn phái của bạn thành hình dạng con giáp: ngoại hình mới, bộ tuyệt kỹ mới hoàn toàn và linh hồn con giáp hiện sau lưng làm hào quang. Bật hoặc tắt tiến hóa bất cứ lúc nào. Mua trong Cửa hàng, hoặc tích 100 mảnh đá khi vượt tầng Tâm ma.</p></div>
+    <div class="evo-g">
+      <div class="evo-c reveal" style="--rgb:162,107,255"><div class="pic" style="background-image:url(assets/g/aura-ti.webp)"><img src="assets/g/cls-ti-f.webp" alt="Tí · Dạ Ảnh Thử Vương" loading="lazy"></div>
+        <div><span class="z">Thiền Giả → Tí</span><h3>Dạ Ảnh Thử Vương</h3><ul>
+          <li><b>Tý Ảnh Tiềm Hành:</b> 3 giây không trúng đòn thì tàng hình, đòn đầu chắc chắn chí mạng.</li>
+          <li><b>Thử Nha Song Liêm:</b> lướt chém hai nhát, hạ gục là hồi chiêu.</li>
+          <li><b>Bách Thử Phân Thân:</b> hai phân thân bóng đêm, bấm lại để đổi chỗ.</li>
+          <li><b>Ám Dạ Truy Hồn:</b> phóng dấu ấn rồi dịch chuyển ra sau lưng.</li>
+          <li><b>Vạn Thử Phệ Nguyệt:</b> trăng bị nuốt, nghìn chuột bóng cắn xé, kết liễu kẻ yếu máu.</li></ul></div></div>
+      <div class="evo-c reveal" style="--rgb:63,208,138"><div class="pic" style="background-image:url(assets/g/aura-suu.webp)"><img src="assets/g/cls-suu-f.webp" alt="Sửu · Bích Ngọc Ngưu Thần" loading="lazy"></div>
+        <div><span class="z">Pháp Ấn Sư → Sửu</span><h3>Bích Ngọc Ngưu Thần</h3><ul>
+          <li><b>Ngưu Lực Bất Khuất:</b> càng mất máu càng cứng, khiên ngọc khi nguy kịch.</li>
+          <li><b>Thanh Ngưu Xung Phong:</b> lao húc rồi nện đao gây choáng.</li>
+          <li><b>Bích Ngọc Hoành Đao:</b> quét đao hình quạt, làm chậm, hồi máu.</li>
+          <li><b>Ngọc Long Hộ Giáp:</b> rồng ngọc quấn thân, phản sát thương.</li>
+          <li><b>Vạn Ngưu Băng Sơn:</b> đàn trâu ngọc giẫm nát ba đợt.</li></ul></div></div>
+    </div>
+    <div class="frame evo-v reveal"><video id="evoV" src="assets/g/evo.mp4" poster="assets/g/evo-ti.webp" muted loop playsinline preload="metadata"></video></div>
   </div>
 </section>
 
@@ -375,7 +406,7 @@ const bg=$('heroBg'); addEventListener('scroll',()=>{ if(scrollY<innerHeight) bg
 
 /* videos play only when visible */
 const vio=new IntersectionObserver(es=>es.forEach(e=>{ const v=e.target; if(e.isIntersecting){ v.play().catch(()=>{}); } else v.pause(); }),{threshold:.35});
-['trailer','pondV'].forEach(id=>vio.observe($(id)));
+['trailer','pondV','evoV'].forEach(id=>vio.observe($(id)));
 $('vbtn').addEventListener('click',()=>{ const v=$('trailer'); v.muted=!v.muted; if(!v.muted) v.play(); $('vbtn').textContent=v.muted?'🔇 Bật tiếng':'🔊 Tắt tiếng'; });
 
 /* classes */
