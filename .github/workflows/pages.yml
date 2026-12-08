@@ -1,5 +1,7 @@
 # Deploys the site with the latest release APK added as /SenAn.apk. Git refuses files over 100 MB, but a Pages
 # artifact does not, so apps 0.98 and older (which only download from gametuphattrien.github.io) can still update.
+# Two jobs (build, then deploy), GitHub's standard layout: on 2026-12-08 a single job's deploy step looked for the
+# artifact a second after uploading it and found none, three runs in a row.
 name: pages
 on:
   push: { branches: [main] }
@@ -8,9 +10,8 @@ on:
 permissions: { contents: read, pages: write, id-token: write }
 concurrency: { group: pages, cancel-in-progress: true }
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
     steps:
       - uses: actions/checkout@v4
       - name: Add latest release APK
@@ -21,5 +22,10 @@ jobs:
           rm -rf .git .github
       - uses: actions/upload-pages-artifact@v3
         with: { path: . }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
       - id: d
         uses: actions/deploy-pages@v4
