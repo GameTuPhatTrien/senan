@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SenAn · Thiền định · Đấu pháp · Hóa giải tâm ma</title>
-<meta name="description" content="SenAn – game nhập vai thiền Việt: 4 môn phái, 24 dạng tiến hóa con giáp và cung hoàng đạo, tuyệt kỹ 3D với dư chấn rực rỡ, hóa giải tâm ma và ma vương, hồ sen 3D, gõ mõ, chánh điện kim quang. Tải miễn phí cho Android hoặc chơi trên web.">
-<meta property="og:title" content="SenAn · Thiền định · Đấu pháp · Hóa giải tâm ma">
-<meta property="og:description" content="4 môn phái, 24 dạng tiến hóa con giáp và cung hoàng đạo, tuyệt kỹ 3D, ma vương, hồ sen 3D, gõ mõ. Game thiền Việt miễn phí cho Android.">
+<meta name="description" content="SenAn – game nhập vai thiền Việt: 4 môn phái, 24 dạng tiến hóa con giáp & cung hoàng đạo, Chùa Sen An 3D offline, Đấu Bài Lạc Việt 160 lá tranh thật & tượng nổi 3D Live2D, 3vs3 12 chòm sao, hồ sen 3D, gõ mõ, 4 ngôn ngữ offline. Tải miễn phí cho Android hoặc chơi trên web.">
+<meta property="og:title" content="SenAn · Thiền định · Đấu pháp · Đấu Bài 3D · Chùa Sen An 3D">
+<meta property="og:description" content="4 môn phái, 24 tiến hóa, Chùa Sen An 3D offline, Đấu Bài Lạc Việt 160 lá tranh thật & tượng nổi 3D Live2D, 3vs3 12 chòm sao, hồ sen 3D, 4 ngôn ngữ offline.">
 <meta property="og:image" content="https://gametuphattrien.github.io/senan/assets/g/ult-thien-after.webp">
 <meta property="og:url" content="https://gametuphattrien.github.io/senan/">
 <meta property="og:type" content="website">
@@ -243,6 +243,23 @@ footer a{margin:0 8px;color:var(--gold2)}
 .skm .skr p{margin:3px 0 0;font-size:.9rem;line-height:1.5;color:var(--cream)}
 .skm .x{position:absolute;top:10px;right:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:1.4rem;cursor:pointer}
 @media(max-width:760px){.skm{padding:0}.skm .box{grid-template-columns:1fr;max-height:100vh;height:100%;border-radius:0;overflow-y:auto}.skm .art{height:42vh}.skm .txt{overflow:visible}}
+/* ---------- new showcase: Đấu Bài 160 lá 3D & Chùa Sen An 3D ---------- */
+.db-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:24px;align-items:center}
+.db-phones{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.db-shot{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#12060c;box-shadow:0 18px 46px rgba(0,0,0,.6);transition:transform .3s,border-color .3s}
+.db-shot:hover{transform:translateY(-5px);border-color:var(--gold)}
+.db-shot img{width:100%;height:auto;display:block}
+.db-shot span{display:block;padding:10px 12px;font:700 .84rem "Be Vietnam Pro";color:var(--gold2);text-align:center;background:linear-gradient(180deg,rgba(32,12,24,.9),rgba(14,6,12,.96))}
+.db-cards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:28px}
+.db-card{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:5/7;border:1.5px solid var(--gold);box-shadow:0 10px 26px rgba(0,0,0,.65);transition:transform .28s,box-shadow .28s}
+.db-card.ac{border-color:#fb7185;box-shadow:0 10px 26px rgba(190,18,60,.35)}
+.db-card:hover{transform:translateY(-6px) scale(1.03);box-shadow:0 16px 36px rgba(240,196,90,.35)}
+.db-card img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.db-card b{position:absolute;inset:auto 0 0 0;padding:24px 8px 8px;font:800 .82rem/1.15 "Be Vietnam Pro";color:#fff6e2;text-align:center;background:linear-gradient(transparent,rgba(10,4,14,.94));text-shadow:0 1px 3px #000}
+.chua-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chua-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:520px;margin:0 auto}
+.chua-pair .db-shot:nth-child(2){transform:translateY(16px)}
+@media(max-width:900px){.db-grid{grid-template-columns:1fr}.db-phones{grid-template-columns:1fr;max-width:340px;margin:22px auto 0}.db-cards{grid-template-columns:repeat(2,1fr)}.chua-pair .db-shot:nth-child(2){transform:none}}
 </style>
 </head>
 <body id="top">
@@ -251,7 +268,7 @@ footer a{margin:0 8px;color:var(--gold2)}
   <div class="wrap">
     <a class="brand" href="#top"><img src="assets/logo-lotus.webp" alt=""><span class="gold">SenAn</span></a>
     <div class="links" id="links">
-      <a href="#video">Video</a><a href="#mon-phai">Môn phái</a><a href="#tuyet-ky">Tuyệt kỹ</a><a href="#tien-hoa">Tiến hóa</a><a href="#thap">Tháp</a><a href="#tam-ma">Tâm ma</a><a href="#ho-sen">Hồ sen 3D</a><a href="#chanh-dien">Chánh điện</a>
+      <a href="#video">Video</a><a href="#dau-bai">Đấu bài 3D</a><a href="#chua-3d">Chùa 3D</a><a href="#mon-phai">Môn phái</a><a href="#tien-hoa">Tiến hóa</a><a href="#thap">Tháp</a><a href="#ho-sen">Hồ sen 3D</a><a href="#chanh-dien">Chánh điện</a>
     </div>
     <div class="navr">
       <a class="ico" href="https://soncao0102.itch.io/senan" target="_blank" rel="noopener" title="Chơi ngay trên trình duyệt"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span class="t">Chơi web</span></a>
@@ -270,7 +287,7 @@ footer a{margin:0 8px;color:var(--gold2)}
     <h1 class="gold">SenAn</h1>
     <div class="tag">Thiền định · Đấu pháp · Hóa giải tâm ma</div>
     <p class="sub">Game nhập vai thiền Việt. Chọn một trong bốn môn phái, luyện tuyệt kỹ 3D rực rỡ, hóa giải tâm ma và các ma vương, rồi trở về chánh điện thắp hương, gõ mõ, chăm hồ sen.</p>
-    <div class="chips"><span class="chip">⚔ 4 môn phái</span><span class="chip">✨ Tuyệt kỹ có dư chấn</span><span class="chip">👹 6 ma vương</span><span class="chip">🌸 Hồ sen 3D</span></div>
+    <div class="chips"><span class="chip">⚔ 4 môn phái · 24 tiến hóa</span><span class="chip">🃏 Đấu Bài 160 lá 3D</span><span class="chip">⛩ Chùa Sen An 3D</span><span class="chip">🌐 4 ngôn ngữ offline</span></div>
   </div>
   <a class="scroll" href="#video"><i></i>Khám phá</a>
 </header>
@@ -280,6 +297,62 @@ footer a{margin:0 8px;color:var(--gold2)}
     <div class="sec-h reveal"><span class="kicker">Trailer</span><h2 class="gold">Một tiếng mõ, vạn tâm ma tan</h2><p>Bốn tuyệt kỹ và dư chấn của chúng, quay trực tiếp trong game, cùng hồ sen 3D có cá koi.</p></div>
     <div class="frame trailer reveal"><video id="trailer" src="assets/g/trailer.mp4" poster="assets/g/trailer-poster.webp" muted loop playsinline preload="metadata"></video><button class="vbtn" id="vbtn">🔇 Bật tiếng</button></div>
     <div class="caps reveal"><span class="chip">🔔 Đại hồng chung · mõ khổng lồ</span><span class="chip">📿 Vạn pháp quy tông · dung nham</span><span class="chip">🌙 Thời gian ngưng · trăng vỡ</span><span class="chip">🌸 Thiên diệp liên hoa · hồ sen</span></div>
+  </div>
+</section>
+
+<section class="sec" id="dau-bai" style="background:radial-gradient(ellipse at 50% 0%,rgba(220,90,40,.14),transparent 62%)">
+  <div class="wrap">
+    <div class="sec-h reveal">
+      <span class="kicker">Mới · Bản 1.07 · Đấu Bài Lạc Việt</span>
+      <h2 class="gold">160 lá tranh thật · Tượng nổi 3D Live2D</h2>
+      <p>Game bài chiến thuật thần thoại &amp; lịch sử Việt Nam theo phong cách sơn mài Đông Sơn. Đủ cả 2 phe Chính Nghĩa &amp; Phe Ác, tượng 3D điêu khắc trực tiếp từ tranh thật có nhịp thở và đứng nổi ngay trên sân suốt trận.</p>
+    </div>
+    <div class="db-grid reveal">
+      <div class="frame"><img src="assets/g/daubai-duel.webp" alt="Bàn đấu 3 cột Đấu Bài Lạc Việt 3D" loading="lazy"></div>
+      <div>
+        <ul class="bul" style="margin-top:0">
+          <li><b>160 lá bài tranh vẽ thật 100%:</b> 84 Nhân vật Thiện &amp; Ác, 26 Dung Hợp Extra Deck, 12 Môi Trường 3D, 20 Phép và 18 Bẫy với khung kim loại nổi khối ánh foil.</li>
+          <li><b>Tượng nổi 3D điêu khắc từ tranh thật (Live2D):</b> Tự tách nền mềm, đẩy chiều sâu 3D, nhịp thở &amp; gợn sóng áo choàng/cánh/rồng/lửa, <b>đứng nổi 3D liên tục trên ô bài</b> suốt trận kèm khiên cong trong suốt và chế độ xoay 360° + Xuất chiêu trong bảng chi tiết.</li>
+          <li><b>Bộ bài 50 lá tự tùy chỉnh:</b> 3 khe lưu riêng + 6 bộ mẫu cân bằng, nút tự bù đủ 50 lá thông minh và sơ đồ 26 công thức Dung Hợp trực quan.</li>
+          <li><b>16 Cao thủ &amp; Trùm Ác Ma (4 cấp độ):</b> Từ Lý Thông, Mẹ Con Cám, Thạch Sanh đến Cửu Vĩ Yêu Hồ, Thủy Tinh, Tam Đại Yêu Ma kèm giọng hô xuất chiêu riêng.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="db-phones reveal">
+      <div class="db-shot"><img src="assets/g/daubai-hub.webp" alt="Sảnh Đấu Bài & 16 cao thủ" loading="lazy"><span>⚔ Sảnh đấu · 16 Cao thủ &amp; Trùm</span></div>
+      <div class="db-shot"><img src="assets/g/daubai-lib.webp" alt="Thư viện 160 lá bài khung sơn mài" loading="lazy"><span>📚 Thư viện 160 lá tranh thật</span></div>
+      <div class="db-shot"><img src="assets/g/daubai-3d.webp" alt="Tượng 3D Thánh Gióng xoay 360 độ" loading="lazy"><span>🗿 Tượng nổi 3D xoay 360°</span></div>
+    </div>
+    <div class="db-cards reveal">
+      <div class="db-card"><img src="assets/g/cards/yg-laclongquan.webp" alt="Lạc Long Quân" loading="lazy"><b>Lạc Long Quân</b></div>
+      <div class="db-card"><img src="assets/g/cards/yg-auco.webp" alt="Quốc Mẫu Âu Cơ" loading="lazy"><b>Quốc Mẫu Âu Cơ</b></div>
+      <div class="db-card"><img src="assets/g/cards/yg-thanhgiong.webp" alt="Thánh Gióng" loading="lazy"><b>Thánh Gióng</b></div>
+      <div class="db-card"><img src="assets/g/cards/yg-sontinh.webp" alt="Sơn Tinh" loading="lazy"><b>Sơn Tinh</b></div>
+      <div class="db-card"><img src="assets/g/cards/yg-tranhungdao.webp" alt="Trần Hưng Đạo" loading="lazy"><b>Trần Hưng Đạo</b></div>
+      <div class="db-card"><img src="assets/g/cards/yg-quangtrung.webp" alt="Quang Trung" loading="lazy"><b>Quang Trung</b></div>
+      <div class="db-card"><img src="assets/g/cards/yg-kimquy.webp" alt="Thần Kim Quy" loading="lazy"><b>Thần Kim Quy</b></div>
+      <div class="db-card ac"><img src="assets/g/cards/yg-hotinh.webp" alt="Cửu Vĩ Yêu Hồ" loading="lazy"><b>Cửu Vĩ Yêu Hồ</b></div>
+      <div class="db-card ac"><img src="assets/g/cards/yg-lythong.webp" alt="Lý Thông" loading="lazy"><b>Lý Thông</b></div>
+      <div class="db-card ac"><img src="assets/g/cards/yg-meconcam.webp" alt="Mẹ Con Cám" loading="lazy"><b>Mẹ Con Cám</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="chua-3d" style="background:radial-gradient(ellipse at 50% 0%,rgba(60,180,120,.12),transparent 62%)">
+  <div class="wrap split rev">
+    <div class="media reveal"><div class="chua-pair"><div class="db-shot"><img src="assets/g/chua3d-hero.webp" alt="Chùa Sen An 3D cấp 8 hoàng hôn & Thầy Minh Tâm" loading="lazy"><span>🌅 Đại Tự Lv.8 · Sư AI</span></div><div class="db-shot"><img src="assets/g/chua3d-pond.webp" alt="Chùa Sen An 3D Hồ Sen Cá Koi & Đại Hồng Chung" loading="lazy"><span>🪷 Hồ Sen · Cá Koi · Chuông</span></div></div></div>
+    <div class="reveal">
+      <span class="kicker">Mới · Chùa Sen An 3D</span>
+      <h2 class="gold">Một ngôi chùa Việt 3D trọn vẹn, 100% offline</h2>
+      <p>Chạm trực tiếp vào tượng Phật hoặc bàn thờ ở Sảnh chính để bước vào khuôn viên Chùa Sen An 3D thanh tịnh — xoay camera tự do, tương tác từng cảnh vật và tích công đức ngay cả khi không có mạng.</p>
+      <ul class="bul">
+        <li><b>Kiến trúc chùa Việt 3D sống động:</b> Cổng Tam Quan, Chánh Điện mái chồng diêm, Lư Hương bốc khói, Đại Hồng Chung đung đưa phát sóng âm 3D, Bảo Tháp 5 tầng.</li>
+        <li><b>Cảnh quan tương tác:</b> Hồ Sen + cầu gỗ + Cá Koi (cấp 1–5) + thả Hoa Đăng 3D, Cây Bồ Đề treo dải ước, Đình Xin Xăm 36 quẻ giấy dó, 5 đốm sáng ẩn quanh sân chùa.</li>
+        <li><b>5 Nhà Sư &amp; Phật Tử AI tự hành:</b> Tự đi lễ, dạo sân và trò chuyện khai mở tùy theo khung cảnh.</li>
+        <li><b>Tu Bổ 8 cấp &amp; Đồng bộ thực tế:</b> Mở khóa 12 Bảo Ấn, tích công đức offline đến 12 giờ, ánh sáng ngày/đêm &amp; thời tiết đổi theo giờ thực.</li>
+      </ul>
+      <div class="chua-badges"><span class="chip">⛩ 8 cấp Tu Bổ</span><span class="chip">🙏 5 Nhà Sư AI</span><span class="chip">🎋 36 Quẻ Xăm</span><span class="chip">🏮 Hoa Đăng 3D</span></div>
+    </div>
   </div>
 </section>
 
@@ -307,7 +380,8 @@ footer a{margin:0 8px;color:var(--gold2)}
 
 <section class="sec" id="tien-hoa" style="background:radial-gradient(ellipse at 50% 0%,rgba(140,90,255,.14),transparent 60%)">
   <div class="wrap">
-    <div class="sec-h reveal"><span class="kicker">Mới · Bản 1.06 · Chùa 3D · Đấu Bài 160 lá · 4 Ngôn Ngữ</span><h2 class="gold">12 con giáp · 12 cung hoàng đạo</h2><p>Đá tiến hóa biến môn phái của bạn thành một trong 24 dạng mới: 12 nữ thần con giáp và 12 bá tước cung hoàng đạo. Mỗi dạng có ngoại hình riêng, bộ kỹ năng riêng hoàn toàn, linh thú hoặc thần tượng khổng lồ hiện sau lưng và một tuyệt kỹ cuối hoành tráng. Mỗi môn phái có 6 dạng để chọn, bật tắt bất cứ lúc nào. Mua trong Cửa hàng, hoặc tích mảnh đá khi vượt tháp.</p></div>
+    <div class="sec-h reveal"><span class="kicker">Mới · Bản 1.07 · Đấu Bài 160 Lá 3D Live2D · Chùa 3D · 4 Ngôn Ngữ</span><h2 class="gold">12 con giáp · 12 cung hoàng đạo</h2><p>Đá tiến hóa biến môn phái của bạn thành một trong 24 dạng mới: 12 nữ thần con giáp và 12 bá tước cung hoàng đạo. Mỗi dạng có ngoại hình riêng, bộ kỹ năng riêng hoàn toàn, linh thú hoặc thần tượng khổng lồ hiện sau lưng và một tuyệt kỹ cuối hoành tráng. Mỗi môn phái có 6 dạng để chọn, bật tắt bất cứ lúc nào. Mua trong Cửa hàng, hoặc tích mảnh đá khi vượt tháp.</p></div>
+    <p class="reveal" style="max-width:760px;margin:0 auto 14px;text-align:center;opacity:.96"><b>Bản 1.07:</b> nâng cấp toàn diện <b>Đấu Bài Lạc Việt 160 lá</b> — đủ <b>160/160 tranh vẽ thật</b> (0 hình tạm), thiết kế lại khung bài full-bleed chuẩn game bài AAA kiểu Sơn Mài Đông Sơn (huy hiệu ⚔ATK/🛡DEF nổi góc, ánh foil cầu vồng, không cắt chữ/cắt tay bài trên điện thoại), <b>tượng nổi 3D điêu khắc từ tranh thật có nhịp thở &amp; gợn sóng Live2D đứng sân suốt trận</b> cho mọi lá bài (Quái, Dung Hợp, Phép, Bẫy) kèm bệ xoay 360° &amp; khiên cong trong suốt, đồng bộ đầy đủ 4 ngôn ngữ offline (7.168 cụm từ/ngôn ngữ).</p>
     <p class="reveal" style="max-width:760px;margin:0 auto 14px;text-align:center;opacity:.95"><b>Bản 1.06:</b> thêm <b>Chùa Sen An 3D</b> offline ngay từ Sảnh chính (chạm tượng Phật/chùa để bước vào: kiến trúc chùa Việt 3D, 5 nhà sư AI tự hành &amp; tương tác, 36 quẻ xăm giấy dó, Hồ Sen &amp; Cá Koi Lv1–5, Hoa Đăng 3D, Dải Lụa Cây Bồ Đề, Tu Bổ 8 cấp, 12 Ấn Tích, đồng bộ giờ &amp; thời tiết thực); nâng cấp <b>Đấu Bài Lạc Việt lên 160 lá Thiện &amp; Ác</b> (bộ bài 50 lá tự tùy chỉnh, 26 Dung Hợp, 12 Môi Trường, 16 NPC, nhân vật 3D Hologram &amp; giọng hô chiêu); vạch máu xanh/đỏ rõ địch ta cho 3vs3; căn chỉnh đối xứng sảnh chính; và <b>đầy đủ 4 ngôn ngữ offline</b> (Tiếng Việt, English, 简体中文, हिन्दी).</p>
     <p class="reveal" style="max-width:760px;margin:0 auto 14px;text-align:center;opacity:.9">Bản 1.05: thêm Đấu Bài Lạc Việt kiểu Yu-Gi-Oh! (18 lá thần thoại &amp; lịch sử Việt Nam); sân đấu 3vs3 Đấu trường La Mã lơ lửng không gian 12 chòm sao; tải trận Đấu tâm ma mượt hơn và chuyển động giáo/khiên Tuất mới; nâng cấp Bản thể Thầy Sen An 136 chủ đề offline cùng bộ luận giải Thần số/Tử vi/Bát trạch/Tarot sâu; đá tiến hóa 100k, tối đa 3 mảnh/ngày, tặng 100 mảnh ngay trên máy.</p>
     <p class="reveal" style="max-width:760px;margin:0 auto 14px;text-align:center;opacity:.9">Bản 1.04: tài khoản đăng ký mới được tặng 100 mảnh đá tiến hóa, đủ đổi 1 tướng tiến hóa; đổi mảnh ngay trong Cửa hàng; chiêu cuối các dạng tiến hóa chuyển động thật; biểu tượng độc, choáng, chậm, sao hiện trên đầu nhân vật; tên mới cho 12 cung hoàng đạo; chỉnh lại trùm cuối hai tháp mới.</p>
@@ -380,10 +454,14 @@ footer a{margin:0 8px;color:var(--gold2)}
   <div class="wrap">
     <div class="sec-h reveal"><span class="kicker">Còn nữa</span><h2 class="gold">Một phút an lành mỗi ngày</h2></div>
     <div class="feats">
-      <div class="ft reveal"><div class="e">🧘</div><b>Hỏi Thầy Sen An</b><small>Phân thân của Thầy trả lời ngay; Thầy bản thể (AI) lắng nghe sâu hơn với gói Plus.</small></div>
+      <div class="ft reveal"><div class="e">🃏</div><b>Đấu Bài Lạc Việt 3D</b><small>160 lá tranh thật Thiện &amp; Ác, bộ bài 50 lá, 26 Dung Hợp, 16 NPC và tượng nổi 3D Live2D đứng sân suốt trận.</small></div>
+      <div class="ft reveal"><div class="e">⛩</div><b>Chùa Sen An 3D</b><small>Ngôi chùa Việt 3D 100% offline: 5 nhà sư AI, 36 quẻ xăm giấy dó, Cá Koi, Hoa Đăng, 8 cấp tu bổ &amp; giờ thực.</small></div>
+      <div class="ft reveal"><div class="e">🏟</div><b>Đấu trường 3vs3</b><small>Đấu trường 12 chòm sao lơ lửng không gian, vạch máu xanh/đỏ rõ địch ta, 24 dạng tiến hóa có chiêu cuối 3D.</small></div>
+      <div class="ft reveal"><div class="e">🌐</div><b>4 Ngôn ngữ Offline</b><small>Chuyển đổi tức thì Tiếng Việt, English, 简体中文 và हिन्दी ngay trong app không cần mạng.</small></div>
+      <div class="ft reveal"><div class="e">🧘</div><b>Hỏi Thầy Sen An</b><small>Bản thể Thầy 136 chủ đề offline trả lời ngay; Thầy AI lắng nghe sâu hơn với gói Plus.</small></div>
       <div class="ft reveal"><div class="e">📿</div><b>Tụng kinh, sám hối</b><small>Kinh có chữ chạy theo nhịp mõ, sám hối và hồi hướng mỗi tối.</small></div>
-      <div class="ft reveal"><div class="e">🏮</div><b>Thả hoa đăng</b><small>Viết một lời nguyện, đèn hoa đăng bay lên giữa trời đêm.</small></div>
-      <div class="ft reveal"><div class="e">🔮</div><b>Giải trí</b><small>Tử vi, thần số học, Tarot, phong thủy, xem chỉ tay qua ảnh (từ 18 tuổi).</small></div>
+      <div class="ft reveal"><div class="e">🏮</div><b>Thả hoa đăng</b><small>Viết một lời nguyện, đèn hoa đăng 3D bay lên giữa trời đêm thanh tịnh.</small></div>
+      <div class="ft reveal"><div class="e">🔮</div><b>Giải trí văn hóa</b><small>Tử vi, thần số học, Tarot, bát trạch phong thủy, xem chỉ tay qua ảnh (từ 18 tuổi).</small></div>
     </div>
   </div>
 </section>
