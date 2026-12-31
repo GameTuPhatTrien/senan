@@ -1,0 +1,56 @@
+# Builds native iOS WKWebView app (SenAn.ipa) on GitHub Actions macOS runner and attaches it
+# to the latest GitHub Release (installable via AltStore / Sideloadly or re-signed for App Store).
+name: build-ios
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: build-ios
+  cancel-in-progress: true
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install XcodeGen
+        run: brew install xcodegen
+      - name: Download SenAn-Web-PWA.zip from latest release
+        env:
+          GH_TOKEN: "${{ github.token }}"
+        run: |
+          TAG=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName -q .tagName)
+          echo "RELEASE_TAG=$TAG" >> "$GITHUB_ENV"
+          echo "Building iOS IPA for release $TAG"
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern SenAn-Web-PWA.zip --dir /tmp --clobber
+          rm -rf ios/Resources/www
+          mkdir -p ios/Resources/www
+          unzip -q -o /tmp/SenAn-Web-PWA.zip -d ios/Resources/www
+          # Generate 1024x1024 opaque AppIcon for iOS from bundled icon-512.png
+          sips -z 1024 1024 -s format png ios/Resources/www/icon-512.png --out ios/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png
+      - name: Generate Xcode project & build unsigned SenAn.app
+        working-directory: ios
+        run: |
+          xcodegen generate
+          xcodebuild \
+            -project SenAn.xcodeproj \
+            -scheme SenAn \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+      - name: Package SenAn.ipa & attach to GitHub Release
+        env:
+          GH_TOKEN: "${{ github.token }}"
+        run: |
+          mkdir -p /tmp/ipa/Payload
+          cp -R ios/build/Build/Products/Release-iphoneos/SenAn.app /tmp/ipa/Payload/
+          cd /tmp/ipa
+          zip -q -r -0 SenAn.ipa Payload
+          ls -lh SenAn.ipa
+          gh release upload "$RELEASE_TAG" SenAn.ipa --repo "$GITHUB_REPOSITORY" --clobber

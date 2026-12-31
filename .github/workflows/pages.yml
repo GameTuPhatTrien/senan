@@ -1,7 +1,6 @@
-# Deploys the site with the latest release APK added as /SenAn.apk. Git refuses files over 100 MB, but a Pages
-# artifact does not, so apps 0.98 and older (which only download from gametuphattrien.github.io) can still update.
-# Two jobs (build, then deploy), GitHub's standard layout: on 2026-12-08 a single job's deploy step looked for the
-# artifact a second after uploading it and found none, three runs in a row.
+# Deploys the site with the latest release APK (/SenAn.apk) and Web/iOS PWA bundle (/play/).
+# Git refuses files over 100 MB, so both assets live in GitHub Releases and are assembled into
+# the Pages artifact cleanly on every push or release publish (no itch.io needed).
 name: pages
 on:
   push: { branches: [main] }
@@ -14,10 +13,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Add latest release APK
+      - name: Add latest release APK & Web/iOS PWA
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           gh release download --repo "$GITHUB_REPOSITORY" --pattern SenAn.apk --dir . --clobber
+          if gh release download --repo "$GITHUB_REPOSITORY" --pattern SenAn-Web-PWA.zip --dir . --clobber; then
+            mkdir -p play
+            unzip -q -o SenAn-Web-PWA.zip -d play
+            rm -f SenAn-Web-PWA.zip
+            ls -la play/index.html play/manifest.webmanifest play/sw.js
+          fi
           ls -la SenAn.apk
           rm -rf .git .github
       - uses: actions/upload-pages-artifact@v3
